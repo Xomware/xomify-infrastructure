@@ -21,7 +21,6 @@ locals {
   lambda_variables = {
     APP_NAME                         = var.app_name
     CORS_ALLOWED_ORIGINS             = var.cors_allowed_origins
-    DYNAMODB_KMS_ALIAS               = aws_kms_alias.dynamodb.name
     USERS_TABLE_NAME                 = aws_dynamodb_table.users.id
     WRAPPED_HISTORY_TABLE_NAME       = aws_dynamodb_table.wrapped_history.id
     RELEASE_RADAR_HISTORY_TABLE_NAME = aws_dynamodb_table.release_radar_history.id

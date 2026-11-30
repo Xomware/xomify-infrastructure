@@ -11,9 +11,6 @@ module "web" {
   zone_id     = data.aws_route53_zone.web_zone.zone_id
   tags        = local.standard_tags
 
-  # S3
-  kms_key_arn = aws_kms_alias.web_app.target_key_arn
-
   # CloudFront
   waf_acl_arn               = data.aws_ssm_parameter.shared_cloudfront_waf_arn.value
   spa_error_path            = var.custom_error_response_page_path
