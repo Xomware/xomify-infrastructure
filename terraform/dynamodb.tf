@@ -11,8 +11,7 @@ resource "aws_dynamodb_table" "users" {
   hash_key                    = "email"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -40,8 +39,7 @@ resource "aws_dynamodb_table" "wrapped_history" {
   range_key                   = "monthKey"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -73,8 +71,7 @@ resource "aws_dynamodb_table" "release_radar_history" {
   range_key                   = "weekKey"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -107,8 +104,7 @@ resource "aws_dynamodb_table" "friendships" {
   range_key                   = "friendEmail"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -139,8 +135,7 @@ resource "aws_dynamodb_table" "groups" {
   hash_key                    = "groupId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -168,8 +163,7 @@ resource "aws_dynamodb_table" "group_members" {
   range_key                   = "groupId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -209,8 +203,7 @@ resource "aws_dynamodb_table" "group_tracks" {
   range_key                   = "trackIdTimestamp"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -245,8 +238,7 @@ resource "aws_dynamodb_table" "track_ratings" {
   range_key                   = "trackId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -278,8 +270,7 @@ resource "aws_dynamodb_table" "shares" {
   hash_key                    = "shareId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -325,8 +316,7 @@ resource "aws_dynamodb_table" "share_interactions" {
   range_key                   = "email"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -363,8 +353,7 @@ resource "aws_dynamodb_table" "share_listeners" {
   range_key                   = "email"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -397,8 +386,7 @@ resource "aws_dynamodb_table" "share_comments" {
   range_key                   = "createdAtId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -431,8 +419,7 @@ resource "aws_dynamodb_table" "share_reactions" {
   range_key                   = "emailReaction"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -464,8 +451,7 @@ resource "aws_dynamodb_table" "invites" {
   hash_key                    = "inviteCode"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -492,8 +478,7 @@ resource "aws_dynamodb_table" "top_items_cache" {
   hash_key                    = "email"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -526,8 +511,7 @@ resource "aws_dynamodb_table" "device_tokens" {
   range_key                   = "deviceToken"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -596,8 +580,7 @@ resource "aws_dynamodb_table" "user_likes" {
   range_key                   = "addedAtTrackId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -650,8 +633,7 @@ resource "aws_dynamodb_table" "favorites" {
   range_key                   = "sk"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -686,8 +668,7 @@ resource "aws_dynamodb_table" "broadcasts" {
   hash_key                    = "broadcastId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -724,8 +705,7 @@ resource "aws_dynamodb_table" "request_log" {
   range_key                   = "tsId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -766,8 +746,7 @@ resource "aws_dynamodb_table" "cron_runs" {
   range_key                   = "startedAt"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -803,8 +782,7 @@ resource "aws_dynamodb_table" "notification_log" {
   range_key                   = "tsId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -840,8 +818,7 @@ resource "aws_dynamodb_table" "visits" {
   range_key                   = "ts"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -891,8 +868,7 @@ resource "aws_dynamodb_table" "notifications" {
   range_key                   = "tsId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -941,8 +917,7 @@ resource "aws_dynamodb_table" "notification_pending" {
   hash_key                    = "coalesceKey"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   # No PITR: every row here is transient and reconstructible. Backing up a

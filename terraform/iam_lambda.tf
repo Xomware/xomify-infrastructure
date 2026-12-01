@@ -14,7 +14,7 @@ data "aws_iam_policy_document" "lambda_assume_role" {
 
 # ============================================
 # Authorizer Lambda IAM Role (#51)
-# Minimal permissions — only needs SSM, CloudWatch, KMS
+# Minimal permissions — only needs SSM, CloudWatch
 # ============================================
 
 resource "aws_iam_role" "authorizer_role" {
@@ -72,7 +72,7 @@ resource "aws_iam_role_policy" "authorizer_role_policy" {
 
 # ============================================
 # Cron Lambda IAM Role (#51)
-# Needs DynamoDB, SES, SSM, KMS, CloudWatch
+# Needs DynamoDB, SES, SSM, CloudWatch
 # ============================================
 
 resource "aws_iam_role" "cron_lambda_role" {
@@ -125,20 +125,6 @@ data "aws_iam_policy_document" "cron_lambda_role_policy" {
     ]
     resources = [
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/${var.app_name}/*"
-    ]
-  }
-
-  # KMS — for DynamoDB encryption
-  statement {
-    effect = "Allow"
-    actions = [
-      "kms:Decrypt",
-      "kms:Encrypt",
-      "kms:GenerateDataKey",
-      "kms:DescribeKey"
-    ]
-    resources = [
-      aws_kms_key.web_app.arn
     ]
   }
 
@@ -250,20 +236,6 @@ data "aws_iam_policy_document" "lambda_role_policy" {
     resources = [
       "arn:aws:logs:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:log-group:/aws/lambda/${var.app_name}*",
       "arn:aws:logs:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:log-group:/aws/lambda/${var.app_name}*:*"
-    ]
-  }
-
-  # KMS — for DynamoDB encryption
-  statement {
-    effect = "Allow"
-    actions = [
-      "kms:Decrypt",
-      "kms:Encrypt",
-      "kms:GenerateDataKey",
-      "kms:DescribeKey"
-    ]
-    resources = [
-      aws_kms_key.web_app.arn
     ]
   }
 

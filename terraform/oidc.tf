@@ -106,14 +106,6 @@ data "aws_iam_policy_document" "github_actions_frontend" {
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/${var.app_name}/api/*",
     ]
   }
-
-  # Those parameters are SecureString, so reading them is a KMS decrypt too.
-  statement {
-    sid       = "DecryptBuildConfig"
-    effect    = "Allow"
-    actions   = ["kms:Decrypt"]
-    resources = [aws_kms_alias.web_app.target_key_arn]
-  }
 }
 
 resource "aws_iam_role_policy" "github_actions_frontend" {
@@ -191,13 +183,6 @@ data "aws_iam_policy_document" "github_actions_ios" {
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/${var.app_name}/spotify/*",
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/${var.app_name}/api/*",
     ]
-  }
-
-  statement {
-    sid       = "DecryptBuildConfig"
-    effect    = "Allow"
-    actions   = ["kms:Decrypt"]
-    resources = [aws_kms_alias.web_app.target_key_arn]
   }
 }
 
