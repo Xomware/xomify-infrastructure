@@ -80,3 +80,31 @@ resource "aws_ssm_parameter" "apns_bundle_id" {
 
   lifecycle { ignore_changes = [tags, tags_all] }
 }
+
+# XOMFIT
+resource "aws_ssm_parameter" "xomfit_supabase_url" {
+  name        = "/${var.app_name}/xomfit/SUPABASE_URL"
+  description = "XomFit Supabase project URL"
+  type        = "String"
+  value       = var.xomfit_supabase_url
+
+  lifecycle { ignore_changes = [tags, tags_all] }
+}
+
+resource "aws_ssm_parameter" "xomfit_supabase_anon_key" {
+  name        = "/${var.app_name}/xomfit/SUPABASE_ANON_KEY"
+  description = "XomFit Supabase anon key"
+  type        = "SecureString"
+  value       = var.xomfit_supabase_anon_key
+
+  lifecycle { ignore_changes = [tags, tags_all] }
+}
+
+resource "aws_ssm_parameter" "xomfit_starred_secret" {
+  name        = "/${var.app_name}/xomfit/STARRED_SECRET"
+  description = "Shared secret for XomFit's starred_tracks RPC"
+  type        = "SecureString"
+  value       = var.xomfit_starred_secret
+
+  lifecycle { ignore_changes = [tags, tags_all] }
+}
