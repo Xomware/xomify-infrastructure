@@ -115,3 +115,26 @@ resource "aws_lambda_permission" "allow_cloudwatch_cron" {
   source_arn    = aws_cloudwatch_event_rule.cron_schedule[each.value.name].arn
 }
 
+
+# Catch-up runs for Wrapped. The cron skips users whose wrap for the month is
+# already saved, so these only redo users the 04:00 run missed. 10:00 lands
+# before the 12:00 wrapped-email run on the 1st.
+resource "aws_cloudwatch_event_rule" "wrapped_retry" {
+  name                = "${var.app_name}-wrapped-retry-schedule"
+  description         = "Catch-up Wrapped runs at 10:00 UTC on days 1-3"
+  schedule_expression = "cron(0 10 1-3 * ? *)"
+}
+
+resource "aws_cloudwatch_event_target" "wrapped_retry" {
+  rule      = aws_cloudwatch_event_rule.wrapped_retry.name
+  target_id = "${var.app_name}-wrapped-retry-target-id"
+  arn       = aws_lambda_function.cron["wrapped"].arn
+}
+
+resource "aws_lambda_permission" "wrapped_retry" {
+  statement_id  = "AllowExecutionFromWrappedRetry"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.cron["wrapped"].function_name
+  principal     = "events.amazonaws.com"
+  source_arn    = aws_cloudwatch_event_rule.wrapped_retry.arn
+}
