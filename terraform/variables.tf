@@ -228,3 +228,21 @@ variable "default_branch" {
   type        = string
   default     = "master"
 }
+
+# XOMFIT (year-end workout playlist reads starred tracks from XomFit's Supabase)
+variable "xomfit_supabase_url" {
+  description = "XomFit Supabase project URL"
+  type        = string
+}
+
+variable "xomfit_supabase_anon_key" {
+  description = "XomFit Supabase anon key"
+  type        = string
+  sensitive   = true
+}
+
+variable "xomfit_starred_secret" {
+  description = "Shared secret for XomFit's starred_tracks RPC; must match Vault secret xomify_starred_tracks"
+  type        = string
+  sensitive   = true
+}
