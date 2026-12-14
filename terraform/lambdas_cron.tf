@@ -51,6 +51,12 @@ locals {
       cron_schedule    = "rate(5 minutes)"
       cron_description = "Every 5 minutes — dispatches parked notifications that never found a sibling"
     },
+    {
+      name             = "workout-playlist"
+      description      = "Year-end XomFit workout playlist"
+      cron_schedule    = "cron(0 10 1 1 ? *)"
+      cron_description = "Jan 1 at 10:00 UTC — builds last year's playlist from starred XomFit tracks"
+    },
   ]
 }
 
