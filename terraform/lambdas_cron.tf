@@ -53,9 +53,9 @@ locals {
     },
     {
       name             = "workout-playlist"
-      description      = "Year-end XomFit workout playlist"
-      cron_schedule    = "cron(0 10 1 1 ? *)"
-      cron_description = "Jan 1 at 10:00 UTC — builds last year's playlist from starred XomFit tracks"
+      description      = "XomFit gym favorites (monthly) and workout breakdown (yearly) playlists"
+      cron_schedule    = "cron(0 10 1 * ? *)"
+      cron_description = "1st of each month at 10:00 UTC — last month's starred XomFit tracks; Jan 1 also builds last year's breakdown"
     },
   ]
 }
